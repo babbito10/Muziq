@@ -1,0 +1,60 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/client'
+  - '@prisma/engines'
+  - esbuild
+  - prisma
+  - unrs-resolver
+
+# Security overrides for transitive dependencies (see SECURITY.md → dependency policy).
+overrides:
+  # GHSA: stack exhaustion; pulled in by @prisma/config (CLI config loading only).
+  deepmerge-ts: '^8.0.0'
+  # GHSA: high-severity parser issues; Next.js pins an older 8.4.x. Same major, compatible.
+  postcss: '^8.5.18'
+  # Advisories published 2026-12 (fixed transitively; see SECURITY.md).
+  # ReDoS; via @prisma/config (CLI config loading only). Same major.
+  effect: '^3.22.1'
+  # Command/argument injection on Windows; via Expo CLI and other tooling. Same major.
+  cross-spawn: '^7.1.1'
+  # Extraction advisories; via @expo/cli only (mobile tooling). 7.5.24 fixes the one with a 7.x
+  # patch. tar 8 breaks @expo/cli's streaming extract (verified), so the rest are excepted below.
+  tar: '^7.5.24'
+
+# sharp is only used by next/image optimisation, which the apps disable (images.unoptimized).
+ignoredOptionalDependencies:
+  - sharp
+
+# Accepted audit exceptions. Each must be justified in SECURITY.md and re-reviewed at the next
+# Expo SDK upgrade (Phase 2). Server-side packages must never be added here.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-5p2g-fcmc-qvqq # image-size via Metro (mobile build tooling, developer machines only)
+    - GHSA-w3rx-r6r6-pgpr # image-size via Metro (mobile build tooling, developer machines only)
+    - GHSA-fc5q-39xc-vjpf # picomatch via @expo/cli (build tooling; no patched version exists)
+    - GHSA-qr28-fpjm-wq7f # decode-uri-component via expo-router deep-link parsing (on-device only)
+    - GHSA-25mm-r35j-6hgm # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-343g-5v7x-x325 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-3wwj-8j6r-q339 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-4pf9-5fpx-xmr6 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-5qxq-cgm8-6j7r # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-6wwr-g865-f46r # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-72fp-85cc-g945 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-7c32-79xj-j3jp # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-9239-v992-p74f # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-98v3-7xjr-fg83 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-9hmx-4f52-v64x # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-ffhw-4r4q-5cwv # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-gvrf-jx37-rjv5 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-hqgx-p3r3-2cfg # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-jmj2-9c5q-vw73 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-mhqm-9wj8-w7r4 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-mpg7-vg3p-wc3m # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-qv2w-fc3h-pm27 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-rgjp-p5j7-w36x # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-wpwg-r92p-fjjh # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
+    - GHSA-xm6h-2993-3ch9 # tar via @expo/cli (template extraction on dev/CI machines; fix needs tar 8)
