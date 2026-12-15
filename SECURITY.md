@@ -37,8 +37,11 @@ management design.
 
 ### Current accepted exceptions (review at the Expo SDK upgrade, Phase 2)
 
+Fixed by override instead: `effect` ≥ 3.22.1 (via Prisma CLI), `cross-spawn` ≥ 7.1.1, `tar` 7.5.24, `deepmerge-ts` 8, `postcss` ≥ 8.5.18.
+
 | Advisory | Package | Path | Why accepted |
 |---|---|---|---|
 | GHSA-5p2g-fcmc-qvqq, GHSA-w3rx-r6r6-pgpr | image-size | expo → Metro | Bundler tooling on developer/CI machines; not shipped |
 | GHSA-fc5q-39xc-vjpf | picomatch | @expo/cli | CLI tooling; no patched version exists |
 | GHSA-qr28-fpjm-wq7f | decode-uri-component | expo-router → query-string | On-device deep-link parsing only; fix requires a major upgrade |
+| 21 advisories (listed in `pnpm-workspace.yaml`) | tar | @expo/cli | Extracts Expo template tarballs from npm on developer/CI machines only; fixes exist only in tar 8, which breaks `@expo/cli` extraction (verified). 7.5.24 applied. |
